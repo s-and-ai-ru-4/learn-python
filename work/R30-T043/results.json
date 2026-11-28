@@ -1,0 +1,229 @@
+{
+  "task_id": "R30-T043",
+  "module": "src/standard_libraries/test_re.py",
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -c \"import importlib.util; spec=importlib.util.spec_from_file_location('test_re','src/standard_libraries/test_re.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.test_re(); m.test_re_reference_comparison()\"",
+  "native_test_count": 2,
+  "enumerated_case_count": 24,
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "pytest": "pytest not installed (direct module invocation)",
+  "status": "PASS",
+  "cases": [
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "which foot or hand fell fastest",
+      "expected": [
+        "foot",
+        "fell",
+        "fastest"
+      ],
+      "actual": [
+        "foot",
+        "fell",
+        "fastest"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "five fast frogs found food",
+      "expected": [
+        "five",
+        "fast",
+        "frogs",
+        "found",
+        "food"
+      ],
+      "actual": [
+        "five",
+        "fast",
+        "frogs",
+        "found",
+        "food"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "no matches here",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "f",
+      "expected": [
+        "f"
+      ],
+      "actual": [
+        "f"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "f fa fun",
+      "expected": [
+        "f",
+        "fa",
+        "fun"
+      ],
+      "actual": [
+        "f",
+        "fa",
+        "fun"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "after before",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "foo123 bar_f",
+      "expected": [
+        "foo"
+      ],
+      "actual": [
+        "foo"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "fox, frog! fish.",
+      "expected": [
+        "fox",
+        "frog",
+        "fish"
+      ],
+      "actual": [
+        "fox",
+        "frog",
+        "fish"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.findall(r'\\bf[a-z]*', text)",
+      "input": "Foolish fox",
+      "expected": [
+        "fox"
+      ],
+      "actual": [
+        "fox"
+      ],
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "cat in the the hat",
+      "expected": "cat in the hat",
+      "actual": "cat in the hat",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "dog on the the mat",
+      "expected": "dog on the mat",
+      "actual": "dog on the mat",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "no duplicate words here",
+      "expected": "no duplicate words here",
+      "actual": "no duplicate words here",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "go go now",
+      "expected": "go now",
+      "actual": "go now",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "a a b b",
+      "expected": "a b",
+      "actual": "a b",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "the the the",
+      "expected": "the the",
+      "actual": "the the",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "The The hat",
+      "expected": "The The hat",
+      "actual": "The The hat",
+      "passed": true
+    },
+    {
+      "operation": "re.sub(r'(\\b[a-z]+) \\1', r'\\1', text)",
+      "input": "one two two three",
+      "expected": "one two three",
+      "actual": "one two three",
+      "passed": true
+    },
+    {
+      "operation": "str.replace('too', 'two')",
+      "input": "tea for too",
+      "expected": "tea for two",
+      "actual": "tea for two",
+      "passed": true
+    },
+    {
+      "operation": "str.replace('too', 'two')",
+      "input": "too many too soon",
+      "expected": "two many two soon",
+      "actual": "two many two soon",
+      "passed": true
+    },
+    {
+      "operation": "str.replace('too', 'two')",
+      "input": "nothing to change",
+      "expected": "nothing to change",
+      "actual": "nothing to change",
+      "passed": true
+    },
+    {
+      "operation": "str.replace('too', 'two')",
+      "input": "",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "operation": "str.replace('too', 'two')",
+      "input": "toot",
+      "expected": "twot",
+      "actual": "twot",
+      "passed": true
+    },
+    {
+      "operation": "str.replace('foo', 'baz')",
+      "input": "foo bar foo",
+      "expected": "baz bar baz",
+      "actual": "baz bar baz",
+      "passed": true
+    }
+  ]
+}
