@@ -10,6 +10,13 @@ The "try" block lets you test a block of code for errors.
 The "except" block lets you handle the error.
 The "else" block lets you execute the code if no errors were raised.
 The "finally" block lets you execute code, regardless of the result of the try- and except blocks.
+
+Complexity note (supported by work/R30-T039/check.py):
+- `test_try()` executes a fixed constant sequence of 4 try/except/else/finally blocks: O(1) time
+  and O(1) auxiliary space.
+- When generalized to N sequential try/except/else/finally evaluations (input size N), both
+  worst-case (every block raises and is caught) and non-raising paths scale linearly O(N) in
+  operation count, with raising blocks incurring a higher constant per-exception dispatch factor.
 """
 
 
@@ -64,3 +71,29 @@ def test_try():
         message += 'The "try except" is finished.'
 
     assert message == 'Something went wrong.The "try except" is finished.'
+
+
+def test_try_regression():
+    """Verify try/except/else/finally behavior on a neighboring supported input."""
+    caught_log = []
+    try:
+        _ = 10 / 0
+    except ZeroDivisionError:
+        caught_log.append('Division by zero')
+    else:
+        caught_log.append('No error')
+    finally:
+        caught_log.append('Finished')
+    assert caught_log == ['Division by zero', 'Finished']
+
+    clean_log = []
+    try:
+        quotient = 10 // 2
+        clean_log.append(f'Result={quotient}')
+    except ZeroDivisionError:
+        clean_log.append('Division by zero')
+    else:
+        clean_log.append('No error')
+    finally:
+        clean_log.append('Finished')
+    assert clean_log == ['Result=5', 'No error', 'Finished']

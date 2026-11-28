@@ -1,0 +1,63 @@
+{
+  "task_id": "R30-T039",
+  "module": "src/control_flow/test_try.py",
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -c \"import importlib.util; spec=importlib.util.spec_from_file_location('test_try','src/control_flow/test_try.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.test_try(); m.test_try_regression()\"",
+  "native_test_count": 2,
+  "seed": 2601010397,
+  "input_size_variable": "N (number of sequential try/except/else/finally evaluations)",
+  "complexity_claim": "O(1) for fixed test_try(); O(N) worst-case and observed over N blocks",
+  "measurements": [
+    {
+      "input_size_N": 500,
+      "repetitions": 5,
+      "operation_count": 500,
+      "median_us": 22.58,
+      "min_us": 22.21,
+      "max_us": 24.25,
+      "all_us": [
+        24.04,
+        24.25,
+        22.21,
+        22.42,
+        22.58
+      ],
+      "correctness_passed": true
+    },
+    {
+      "input_size_N": 2000,
+      "repetitions": 5,
+      "operation_count": 2000,
+      "median_us": 88.58,
+      "min_us": 87.25,
+      "max_us": 92.38,
+      "all_us": [
+        88.75,
+        88.58,
+        92.38,
+        87.5,
+        87.25
+      ],
+      "correctness_passed": true
+    },
+    {
+      "input_size_N": 8000,
+      "repetitions": 5,
+      "operation_count": 8000,
+      "median_us": 379.04,
+      "min_us": 375.25,
+      "max_us": 391.75,
+      "all_us": [
+        379.04,
+        378.21,
+        375.25,
+        386.17,
+        391.75
+      ],
+      "correctness_passed": true
+    }
+  ],
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "pytest": "pytest not installed (direct module invocation)",
+  "status": "PASS"
+}
