@@ -59,3 +59,23 @@ def test_packages():
     assert sound_package.effects.echo.echo_function() == 'Do echo effect'
     assert echo.echo_function() == 'Do echo effect'
     assert echo_function() == 'Do echo effect'
+
+
+def test_sound_package_formats_init():
+    """Verify sound_package.formats.__init__ exports and submodule behavior.
+
+    Protected condition (src/modules/sound_package/formats/__init__.py:9):
+    `__all__` must expose both supported format submodules `['aif', 'wav']` in order,
+    and importing both submodules must return their documented read strings cleanly.
+    """
+    import sound_package.formats as formats
+    from sound_package.formats import aif, wav
+
+    # Smallest valid input: package metadata & export contract.
+    assert formats.__package__ == 'sound_package.formats'
+    assert formats.__all__ == ['aif', 'wav']
+    assert aif.aif_read() == 'Read from AIF file'
+
+    # Ordinary input: both format submodules produce deterministic outputs.
+    assert wav.wav_read() == 'Read from WAV file'
+    assert aif.aif_read() == 'Read from AIF file'
