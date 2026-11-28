@@ -1,0 +1,54 @@
+{
+  "task_id": "R30-T044",
+  "module": "src/functions/test_function_documentation_string.py",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/python3 -c \"import importlib.util; spec=importlib.util.spec_from_file_location('test_doc','src/functions/test_function_documentation_string.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.test_function_documentation_string(); m.test_function_documentation_string_invariants()\"",
+  "native_test_count": 2,
+  "seed": 2601010397,
+  "generated_valid_cases": 100,
+  "sample_cases": [
+    {
+      "index": 0,
+      "indent_spaces": 6,
+      "expected_clean": "Hold value 0.\n\nDetail line 0 for result.",
+      "actual_clean": "Hold value 0.\n\nDetail line 0 for result.",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "indent_spaces": 6,
+      "expected_clean": "Compute result 1.\n\nDetail line 1 for result.",
+      "actual_clean": "Compute result 1.\n\nDetail line 1 for result.",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "indent_spaces": 8,
+      "expected_clean": "Return result 2.\n\nDetail line 2 for state.",
+      "actual_clean": "Return result 2.\n\nDetail line 2 for state.",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "indent_spaces": 6,
+      "expected_clean": "Hold entry 3.\n\nDetail line 3 for entry.",
+      "actual_clean": "Hold entry 3.\n\nDetail line 3 for entry.",
+      "passed": true
+    },
+    {
+      "index": 4,
+      "indent_spaces": 8,
+      "expected_clean": "Document value 4.\n\nDetail line 4 for value.",
+      "actual_clean": "Document value 4.\n\nDetail line 4 for value.",
+      "passed": true
+    }
+  ],
+  "broken_invariant_check": {
+    "broken_doc": "Corrupted summary.",
+    "expected_clean": "Do nothing, but document it.\n\nNo, really, it doesn't do anything.",
+    "detected_failure": true
+  },
+  "python_version": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "pytest": "pytest not installed (direct module invocation)",
+  "status": "PASS"
+}
