@@ -1,0 +1,174 @@
+{
+  "task_id": "R30-T042",
+  "module": "src/standard_libraries/test_zlib.py",
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -c \"import importlib.util; spec=importlib.util.spec_from_file_location('test_zlib','src/standard_libraries/test_zlib.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.test_zlib(); m.test_zlib_boundaries()\"",
+  "native_test_count": 2,
+  "boundary_case_count": 20,
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "zlib_version": "1.2.12",
+  "pytest": "pytest not installed (direct module invocation)",
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "anchor_len",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch'",
+      "expected": 41,
+      "actual": 41,
+      "passed": true
+    },
+    {
+      "case": "anchor_compressed_len",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch'",
+      "expected": 37,
+      "actual": 37,
+      "passed": true
+    },
+    {
+      "case": "anchor_roundtrip",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch'",
+      "expected": "witch which has which witches wrist watch",
+      "actual": "witch which has which witches wrist watch",
+      "passed": true
+    },
+    {
+      "case": "anchor_crc32",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch'",
+      "expected": 226805979,
+      "actual": 226805979,
+      "passed": true
+    },
+    {
+      "case": "neighbor_len",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch!'",
+      "expected": 42,
+      "actual": 42,
+      "passed": true
+    },
+    {
+      "case": "neighbor_compressed_len",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch!'",
+      "expected": 38,
+      "actual": 38,
+      "passed": true
+    },
+    {
+      "case": "neighbor_roundtrip",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch!'",
+      "expected": "witch which has which witches wrist watch!",
+      "actual": "witch which has which witches wrist watch!",
+      "passed": true
+    },
+    {
+      "case": "neighbor_crc32",
+      "partition": "valid_interior",
+      "input": "b'witch which has which witches wrist watch!'",
+      "expected": 2405920839,
+      "actual": 2405920839,
+      "passed": true
+    },
+    {
+      "case": "empty_compressed_len",
+      "partition": "valid_boundary",
+      "input": "b''",
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "case": "empty_roundtrip",
+      "partition": "valid_boundary",
+      "input": "b''",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "case": "empty_crc32",
+      "partition": "valid_boundary",
+      "input": "b''",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "case": "single_compressed_len",
+      "partition": "valid_boundary",
+      "input": "b'a'",
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "case": "single_roundtrip",
+      "partition": "valid_boundary",
+      "input": "b'a'",
+      "expected": "a",
+      "actual": "a",
+      "passed": true
+    },
+    {
+      "case": "single_crc32",
+      "partition": "valid_boundary",
+      "input": "b'a'",
+      "expected": 3904355907,
+      "actual": 3904355907,
+      "passed": true
+    },
+    {
+      "case": "level_-1_roundtrip",
+      "partition": "valid_boundary",
+      "input": "level=-1",
+      "expected": "witch which has which witches wrist watch!",
+      "actual": "witch which has which witches wrist watch!",
+      "passed": true
+    },
+    {
+      "case": "level_0_roundtrip",
+      "partition": "valid_boundary",
+      "input": "level=0",
+      "expected": "witch which has which witches wrist watch!",
+      "actual": "witch which has which witches wrist watch!",
+      "passed": true
+    },
+    {
+      "case": "level_9_roundtrip",
+      "partition": "valid_boundary",
+      "input": "level=9",
+      "expected": "witch which has which witches wrist watch!",
+      "actual": "witch which has which witches wrist watch!",
+      "passed": true
+    },
+    {
+      "case": "str_input_rejected",
+      "partition": "unsupported_boundary",
+      "input": "str_input_rejected",
+      "expected": "TypeError",
+      "actual": "TypeError",
+      "passed": true
+    },
+    {
+      "case": "corrupt_stream_rejected",
+      "partition": "unsupported_boundary",
+      "input": "corrupt_stream_rejected",
+      "expected": "error",
+      "actual": "error",
+      "passed": true
+    },
+    {
+      "case": "invalid_level_10_rejected",
+      "partition": "unsupported_boundary",
+      "input": "invalid_level_10_rejected",
+      "expected": "error",
+      "actual": "error",
+      "passed": true
+    }
+  ]
+}
