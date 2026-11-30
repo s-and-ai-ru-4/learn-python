@@ -20,6 +20,16 @@ Rules for Python variables:
 - A variable name cannot start with a number.
 - A variable name can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ ).
 - Variable names are case-sensitive (age, Age and AGE are three different variables).
+Validation note:
+
+The function accepts no arguments and returns None.
+Its local variables are integer_variable = 5,
+string_variable = 'John', and
+variable_with_changed_type = 'Sally'.
+
+A neighboring integer assignment of 6 independently
+has the expected value 6. This is a reference example,
+not an additional input to test_variables().
 """
 
 
