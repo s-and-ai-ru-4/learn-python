@@ -67,7 +67,7 @@ def test_function_keyword_arguments():
 
     # But all the following calls would be invalid.
 
-    with pytest.raises(Exception):
+    with pytest.raises(TypeError):
         # Required argument missing.
         # pylint: disable=no-value-for-parameter
         parrot()
@@ -75,11 +75,11 @@ def test_function_keyword_arguments():
     # Non-keyword argument after a keyword argument.
     # parrot(voltage=5.0, 'dead')
 
-    with pytest.raises(Exception):
+    with pytest.raises(TypeError):
         # pylint: disable=redundant-keyword-arg
         parrot(110, voltage=220)
 
-    with pytest.raises(Exception):
+    with pytest.raises(TypeError):
         # unknown keyword argument
         # pylint: disable=unexpected-keyword-arg,no-value-for-parameter
         parrot(actor='John Cleese')
@@ -92,7 +92,7 @@ def test_function_keyword_arguments():
     def function_with_one_argument(number):
         return number
 
-    with pytest.raises(Exception):
+    with pytest.raises(TypeError):
         # pylint: disable=redundant-keyword-arg
         function_with_one_argument(0, number=0)
 
@@ -117,3 +117,20 @@ def test_function_keyword_arguments():
         fourth_param_name='fourth named param',
         fifth_param_name='fifth named param',
     )
+
+def test_parrot_with_neighboring_keyword_values():
+    """Protect message construction with different valid keyword values."""
+    expected = (
+        "This parrot wouldn't squawk if you put 1001 volts through it. "
+        "Lovely plumage, the African Grey. "
+        "It's awake!"
+    )
+
+    actual = parrot(
+        voltage=1001,
+        action='squawk',
+        parrot_type='African Grey',
+        state='awake',
+    )
+
+    assert actual == expected

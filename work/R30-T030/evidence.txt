@@ -1,0 +1,48 @@
+R30-T030 — Regression Test Evidence
+
+Target:
+src/functions/test_function_keyword_arguments.py
+
+Function:
+parrot(voltage, state, action, parrot_type)
+
+Environment:
+Python 3.9.6
+Pytest 8.4.2
+Platform: macOS
+
+Command:
+python3 work/R30-T030/check.py
+
+Regression test:
+test_parrot_with_neighboring_keyword_values
+
+Input:
+voltage=1001
+action='squawk'
+parrot_type='African Grey'
+state='awake'
+
+Expected output:
+This parrot wouldn't squawk if you put 1001 volts through it. Lovely plumage, the African Grey. It's awake!
+
+Actual output:
+Matched the expected output.
+
+Original test results:
+2 passed, 0 failed.
+
+Mutation experiment:
+Temporarily replaced the use of parrot_type in the plumage message with action.
+
+Expected mutated behavior:
+The regression test should fail because the plumage message contains 'squawk' instead of 'African Grey'.
+
+Actual result:
+The regression test failed as expected.
+The check runner confirmed that the mutation was caught.
+
+Final result:
+SUCCESS — original tests passed and the regression test detected the intentional mutation.
+
+The mutation was performed on a temporary copy. The original source file was not modified by the experiment.
