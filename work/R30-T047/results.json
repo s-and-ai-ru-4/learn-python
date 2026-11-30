@@ -1,0 +1,21 @@
+{
+  "task_id": "R30-T047",
+  "module": "src/files/test_file_methods.py",
+  "source_line_precondition": "src/files/test_file_methods.py:10",
+  "command": "PYTHONPATH=src/files /opt/homebrew/opt/python@3.15/bin/python3.15 -c \"import test_file_methods; test_file_methods.test_file_methods(); test_file_methods.test_file_methods_worked_example()\"",
+  "native_test_count": 2,
+  "anchors": {
+    "read_data == 'first line\\nsecond line\\nthird line'": true,
+    "seek(0) == 0": true,
+    "seek(6) == 6": true,
+    "read(1) == '6'": true
+  },
+  "neighbor": {
+    "seek(7) == 7": true,
+    "read(1) == '7'": true
+  },
+  "decisive_transition": "Calling seek(6) on binary_file shifts the stream pointer directly to offset 6, causing the subsequent read(1) to return '6' rather than the sequential byte '0'.",
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "status": "PASS"
+}
