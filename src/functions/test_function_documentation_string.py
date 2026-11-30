@@ -23,6 +23,11 @@ def do_nothing():
     pass
 
 
+def say_hello():
+    """Say hello to the user."""
+    return "hello"
+
+
 def test_function_documentation_string():
     """Test documentation string."""
 
@@ -40,3 +45,33 @@ def test_function_documentation_string():
 
     No, really, it doesn't do anything.
     """
+
+    # --- Worked example: docstring as a first-class attribute ---
+    #
+    # STEP 1 (Input): Define a function with a single-line docstring.
+    #   say_hello() has the docstring: "Say hello to the user."
+    #
+    # STEP 2 (State transition): Python's parser encounters the string
+    #   literal immediately after `def say_hello():` and binds it to
+    #   say_hello.__doc__. This is the decisive state transition —
+    #   a bare string literal becomes a function attribute.
+    #
+    # STEP 3 (Output): Accessing say_hello.__doc__ returns that string.
+
+    # Anchor assertion (original behavior — preserved)
+    # Precondition: lines 18-22, do_nothing's multi-line docstring is set at definition time
+    assert do_nothing.__doc__ == """Do nothing, but document it.
+
+    No, really, it doesn't do anything.
+    """
+
+    # Neighboring input: single-line docstring
+    # Precondition: say_hello (defined above) has docstring set at line defining it
+    # Expected output: independently calculated — the exact string between the triple quotes
+    assert say_hello.__doc__ == "Say hello to the user."
+
+    # Verify the function itself still works (not just the docstring)
+    assert say_hello() == "hello"
+
+    # Verify type: __doc__ is always a str (or None if absent)
+    assert isinstance(say_hello.__doc__, str)
