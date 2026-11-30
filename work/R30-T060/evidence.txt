@@ -1,0 +1,6 @@
+Python: 3.14.6
+Command: /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest work/R30-T060/test_annotations_regression.py -v --tb=short
+Test count: 3
+Original result: PASSED
+Mutant (swapped return operands) result: FAILED as expected (exit=1)
+Input: breakfast('spam') | Expected: 'spam and eggs' | Mutant actual: 'eggs and spam'
