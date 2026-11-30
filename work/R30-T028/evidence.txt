@@ -1,0 +1,24 @@
+Issue: #28
+Branch: student/2601010425/R30-T028
+
+File tested:
+src/operators/test_comparison.py
+
+Validation:
+python3 work/R30-T028/check.py
+
+Python version: 3.9.6
+Pytest version: 8.4.2
+
+Checks:
+- Original comparison test passed.
+- Function returns None as expected.
+- Neighboring value 6 comparison results verified.
+- Function can be called repeatedly.
+
+Expected neighboring results:
+(False, True, True, True, True, False)
+
+Result:
+3 tests passed.
+0 tests failed.
