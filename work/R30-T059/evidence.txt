@@ -1,0 +1,9 @@
+Python: 3.14.6
+Command: /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest work/R30-T059/test_effects_init.py -v --tb=short
+Test count: 2
+Expected __package__: src.modules.sound_package.effects
+Complexity: O(1) per cached package lookup; O(N) across N lookups
+N=100 ops=100 median_ms=0.0024 range_ms=[0.0020, 0.0080]
+N=1000 ops=1000 median_ms=0.0131 range_ms=[0.0116, 0.0239]
+N=10000 ops=10000 median_ms=0.1060 range_ms=[0.1051, 0.1123]
+Result: PASSED
