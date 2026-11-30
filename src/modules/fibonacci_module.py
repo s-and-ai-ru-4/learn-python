@@ -9,7 +9,11 @@ value of the global variable __name__.
 
 
 def fibonacci_at_position(position):
-    """Return Fibonacci number at specified position"""
+    """Return Fibonacci number at specified position.
+
+    Deterministic and pure function: no external state or side effects.
+    Fixture indices 0, 1, 2, 5, 10 yield 0, 1, 1, 5, 55 respectively.
+    """
     current_position = 0
     previous_number, current_number = 0, 1
     while current_position < position:

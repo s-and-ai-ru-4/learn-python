@@ -95,3 +95,26 @@ def test_modules():
         'fibonacci_at_position',
         'fibonacci_smaller_than',
     ]
+
+
+def test_fibonacci_repeatability_and_isolation():
+    """Verify fibonacci_at_position is repeatable and maintains input isolation.
+
+    Precondition: src/modules/fibonacci_module.py:11 (fibonacci_at_position).
+    """
+    from fibonacci_module import fibonacci_at_position
+
+    # Fixture indices: 0, 1, 2, 5, 10 with expected zero-based values 0, 1, 1, 5, 55
+    fixture_indices = [0, 1, 2, 5, 10]
+    expected_values = [0, 1, 1, 5, 55]
+
+    # Run 1: isolated fresh state
+    assert [fibonacci_at_position(idx) for idx in fixture_indices] == expected_values
+
+    # Run after another valid input (input isolation / no residual mutation)
+    assert fibonacci_at_position(7) == 13
+    assert fibonacci_at_position(20) == 6765
+
+    # Run 2: second run after intervening input produces identical results
+    assert [fibonacci_at_position(idx) for idx in fixture_indices] == expected_values
+

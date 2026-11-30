@@ -1,0 +1,45 @@
+{
+  "task_id": "R30-T045",
+  "module": "src/modules/fibonacci_module.py",
+  "source_line_precondition": "src/modules/fibonacci_module.py:11",
+  "command": "PYTHONPATH=src/modules /opt/homebrew/opt/python@3.15/bin/python3.15 -c \"import test_modules; test_modules.test_fibonacci_repeatability_and_isolation()\"",
+  "native_test_count": 1,
+  "fixture_inputs": [
+    0,
+    1,
+    2,
+    5,
+    10
+  ],
+  "expected_outputs": [
+    0,
+    1,
+    1,
+    5,
+    55
+  ],
+  "actual_outputs_run1": [
+    0,
+    1,
+    1,
+    5,
+    55
+  ],
+  "actual_outputs_run2": [
+    0,
+    1,
+    1,
+    5,
+    55
+  ],
+  "interleaved_checks": {
+    "fib(7)": 13,
+    "fib(20)": 6765
+  },
+  "repeatability_verified": true,
+  "isolation_verified": true,
+  "observable_dependencies": "None (pure function, zero external state)",
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "status": "PASS"
+}
