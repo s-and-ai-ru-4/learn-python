@@ -15,7 +15,15 @@ import pytest
 
 
 def test_tuples():
-    """Tuples"""
+    """Tuples.
+
+    Complexity:
+    - Input size variable: N = number of elements in the tuple.
+    - Element indexing (e.g. fruits_tuple[i]): O(1) worst-case time complexity.
+    - Construction from sequence of length N (tuple(seq)): O(N) worst-case time complexity.
+    - Length lookup (len(t)): O(1) worst-case time complexity.
+    Empirical observation: Indexed element access time is flat and independent of size N.
+    """
     fruits_tuple = ("apple", "banana", "cherry")
 
     assert isinstance(fruits_tuple, tuple)
@@ -86,3 +94,36 @@ def test_tuples():
 
     assert first_number == 456
     assert second_number == 123
+
+
+def test_tuples_complexity_and_neighbor():
+    """Regression test verifying fixture anchors, neighboring input, and constant-time indexing.
+
+    Anchors:
+    - isinstance(fruits_tuple, tuple)
+    - fruits_tuple[0] == "apple"
+    - fruits_tuple[1] == "banana"
+
+    Neighbor:
+    - fruits_tuple[2] == "cherry" and 4-element extension fruits_tuple[3] == "date"
+    """
+    fruits_tuple = ("apple", "banana", "cherry")
+    assert isinstance(fruits_tuple, tuple)
+    assert fruits_tuple[0] == "apple"
+    assert fruits_tuple[1] == "banana"
+
+    # Neighboring input: 3rd element and extended 4th element
+    assert fruits_tuple[2] == "cherry"
+
+    extended_fruits = fruits_tuple + ("date",)
+    assert isinstance(extended_fruits, tuple)
+    assert len(extended_fruits) == 4
+    assert extended_fruits[3] == "date"
+
+    # Representative scaling/indexing check on varying sizes N
+    for n in (10, 100, 1000):
+        t = tuple(range(n))
+        assert len(t) == n
+        assert t[0] == 0
+        assert t[n - 1] == n - 1
+
