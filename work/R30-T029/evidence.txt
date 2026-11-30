@@ -1,0 +1,57 @@
+R30-T029 — Complexity Experiment Evidence
+
+Target:
+src/classes/test_class_and_instance_variables.py
+Function: test_class_and_instance_variables()
+
+Command:
+python3 work/R30-T029/check.py
+
+Environment:
+Python: 3.9.6
+Pytest: 8.4.2
+Platform: macOS
+
+Input/workload:
+The function accepts no arguments and creates fresh classes
+and objects on every invocation.
+Workload sizes: 100, 500, and 1,000 function calls.
+Repetitions per size: 5.
+No random values are used, so fixed seeds are not applicable.
+
+Correctness:
+Expected return value: None
+Actual return value: None
+The function's assertions verify class variables, instance
+variables, shared mutable class data, and independent
+instance data. A neighboring Dog example using "Max" is
+also checked.
+
+Benchmark results:
+100 calls:
+Median: 0.000884 seconds
+Range: 0.000845–0.001189 seconds
+
+500 calls:
+Median: 0.004356 seconds
+Range: 0.004328–0.005900 seconds
+
+1,000 calls:
+Median: 0.008681 seconds
+Range: 0.008645–0.008883 seconds
+
+Complexity:
+The function performs a fixed number of operations per call,
+so its worst-case work per invocation is O(1).
+For a batch of n invocations, total work is O(n).
+The timing results are experimental observations, not a
+formal proof of complexity.
+
+Focused test:
+Command executed by check.py:
+pytest -v src/classes/test_class_and_instance_variables.py
+
+Result:
+1 test collected
+1 passed
+0 failed
