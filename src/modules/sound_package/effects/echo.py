@@ -3,4 +3,5 @@
 
 def echo_function():
     """Echo function mock"""
-    return 'Do echo effect'
+    echo_effect_description = 'Do echo effect'
+    return echo_effect_description
