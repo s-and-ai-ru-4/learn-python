@@ -8,7 +8,13 @@ for attributes and methods shared by all instances of the class.
 
 
 def test_class_and_instance_variables():
-    """Class and Instance Variables."""
+    """Class and Instance Variables.
+
+    Complexity:
+    This function has no input parameters and performs a fixed
+    number of operations, so its worst-case work per call is O(1).
+    A batch of n calls performs O(n) total work. Timings are
+    experimental observations, not proof of complexity."""
 
     # pylint: disable=too-few-public-methods
     class Dog:
@@ -84,3 +90,8 @@ def test_class_and_instance_variables():
 
     assert fido.tricks == ['roll over']
     assert buddy.tricks == ['play dead']
+
+        # Neighboring supported example.
+    max_dog = Dog('Max')
+    assert max_dog.kind == 'canine'
+    assert max_dog.name == 'Max'
