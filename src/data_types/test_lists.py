@@ -27,8 +27,18 @@ def test_list_type():
     # Like strings (and all other built-in sequence type), lists can be
     # indexed and sliced:
     assert squares[0] == 1  # indexing returns the item
+    assert squares[1] == 4  # neighboring supported input
     assert squares[-1] == 25
     assert squares[-3:] == [9, 16, 25]  # slicing returns a new list
+
+    # Out-of-bounds indexing raises IndexError, while out-of-range slicing returns [].
+    with pytest.raises(IndexError):
+        _ = squares[5]
+    assert squares[5:] == []
+
+    # Post-failure state remains intact and subsequent valid indexing succeeds.
+    assert squares == [1, 4, 9, 16, 25]
+    assert squares[2] == 9
 
     # All slice operations return a new list containing the requested elements.
     # This means that the following slice returns a new (shallow) copy of

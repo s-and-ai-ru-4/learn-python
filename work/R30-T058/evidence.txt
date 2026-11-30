@@ -1,0 +1,4 @@
+Python: 3.14.6
+Command: /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest work/R30-T058/test_list_type_checks.py src/data_types/test_lists.py -k test_list_type or TestListTypeBehavior -v --tb=short
+Test count: 4
+Result: PASSED
