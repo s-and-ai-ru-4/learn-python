@@ -6,6 +6,8 @@ After defining the class attributes to a class, the class object can be created 
 object to a variable. The created object would have instance attributes associated with it.
 """
 
+import pytest
+
 
 def test_class_objects():
     """Class Objects.
@@ -44,6 +46,11 @@ def test_class_objects():
     ComplexNumber.real = 10
     assert ComplexNumber.real == 10
 
+    # Accessing an undefined attribute raises AttributeError
+    # (documented in https://docs.python.org/3/tutorial/classes.html#class-objects)
+    with pytest.raises(AttributeError):
+        _ = ComplexNumber.undefined_attribute
+
     # CLASS INSTANTIATION uses function notation. Just pretend that the class object is a
     # parameterless function that returns a new instance of the class. For example
     # (assuming the above class):
@@ -76,3 +83,41 @@ def test_class_objects():
 
     complex_number = ComplexNumberWithConstructor(3.0, -4.5)
     assert complex_number.real, complex_number.imaginary == (3.0, -4.5)
+
+
+def test_class_objects_failure_behavior_and_isolation():
+    """Verify failure path on missing attribute and caller-state isolation.
+
+    Precondition: src/classes/test_class_objects.py:23 (ComplexNumber definition).
+    Fixture anchors: ComplexNumber.real == 0, __doc__ == '...', ComplexNumber.real == 10.
+    Neighbor: ComplexNumber.imaginary == 0 -> mutated to 20.
+    """
+    class ComplexNumber:
+        """Example of the complex numbers class"""
+        real = 0
+        imaginary = 0
+
+        def get_real(self):
+            return self.real
+
+    # Anchor checks
+    assert ComplexNumber.real == 0
+    assert ComplexNumber.__doc__ == 'Example of the complex numbers class'
+    ComplexNumber.real = 10
+    assert ComplexNumber.real == 10
+
+    # Neighbor check
+    assert ComplexNumber.imaginary == 0
+    ComplexNumber.imaginary = 20
+    assert ComplexNumber.imaginary == 20
+
+    # Failure path: missing attribute reference raises AttributeError
+    with pytest.raises(AttributeError):
+        _ = ComplexNumber.undefined_field
+
+    # Ordinary valid calls succeed after failure, state remains valid
+    instance = ComplexNumber()
+    assert instance.real == 10
+    assert instance.imaginary == 20
+    assert instance.get_real() == 10
+

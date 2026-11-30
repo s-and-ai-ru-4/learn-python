@@ -1,0 +1,30 @@
+{
+  "task_id": "R30-T048",
+  "module": "src/classes/test_class_objects.py",
+  "source_line_precondition": "src/classes/test_class_objects.py:23",
+  "command": "pytest src/classes/test_class_objects.py",
+  "native_test_count": 2,
+  "fixture_anchors": {
+    "ComplexNumber.real == 0": true,
+    "ComplexNumber.__doc__ == 'Example of the complex numbers class'": true,
+    "ComplexNumber.real == 10": true
+  },
+  "neighbor": {
+    "ComplexNumber.imaginary == 0": true,
+    "ComplexNumber.imaginary == 20": true
+  },
+  "failure_path_verification": {
+    "source_line": "src/classes/test_class_objects.py:23",
+    "operation": "ComplexNumber.missing_attribute",
+    "exception": "AttributeError",
+    "raised_as_expected": true
+  },
+  "post_failure_call_verification": {
+    "instance_real": 10,
+    "get_real_result": 10,
+    "state_intact": true
+  },
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "status": "PASS"
+}
