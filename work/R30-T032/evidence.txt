@@ -1,0 +1,27 @@
+Issue: #26
+Branch: student/2601010425/R30-T032
+
+File tested:
+src/additions/test_generators.py
+
+Validation script:
+work/R30-T032/check.py
+
+Python version:
+3.9.6
+
+Pytest version:
+8.4.2
+
+Command:
+python3 work/R30-T032/check.py
+
+Result:
+5 tests passed.
+0 tests failed.
+
+Verified:
+- Exactly four values are generated.
+- First three values are between 1 and 10.
+- Fourth value is between 10 and 20.
+- Exact boundary values [1, 10, 10, 20] are handled correctly.
