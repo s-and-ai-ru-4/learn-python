@@ -6,6 +6,7 @@ Python provides built-in JSON libraries to encode and decode JSON.
 """
 
 import json
+import pytest
 
 
 def test_json():
@@ -36,3 +37,33 @@ def test_json():
     encoded_person_string = json.dumps(person_dictionary)
 
     assert encoded_person_string == json_string
+
+
+def test_json_error_paths():
+    """Test invalid JSON parsing/dumping, missing keys, and valid calls afterwards."""
+    person = {'first_name': 'John', 'last_name': 'Smith', 'age': 42}
+    before = dict(person)
+
+    # Empty or truncated JSON triggers JSONDecodeError in json.loads (line 28).
+    with pytest.raises(json.JSONDecodeError) as err_empty:
+        json.loads('')
+    assert (err_empty.value.lineno, err_empty.value.colno) == (1, 1)
+
+    with pytest.raises(json.JSONDecodeError) as err_open:
+        json.loads('{')
+    assert (err_open.value.lineno, err_open.value.colno) == (1, 2)
+
+    # Non-JSON types such as a set trigger TypeError in json.dumps (line 36).
+    with pytest.raises(TypeError):
+        json.dumps({1})
+
+    # Missing key lookup via .get() returns None and leaves existing data unchanged.
+    assert person.get('middle_name') is None
+    assert person == before
+
+    # Valid JSON encoding/decoding still succeeds afterwards.
+    neighbor = {'first_name': 'Jane', 'last_name': 'Doe', 'age': 30}
+    neighbor_text = '{"first_name": "Jane", "last_name": "Doe", "age": 30}'
+    assert json.dumps(neighbor) == neighbor_text
+    assert json.loads(neighbor_text) == neighbor
+    assert json.loads(json.dumps(person)) == person
