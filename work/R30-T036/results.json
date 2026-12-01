@@ -1,0 +1,30 @@
+{
+  "command": "/Users/dhruvverma/.gemini/antigravity/scratch/learn-python/venv/bin/python -m pytest -v src/modules/test_packages.py",
+  "passed": 2,
+  "echo": {
+    "expected": [
+      "Do echo effect",
+      "Do echo effect",
+      "Do echo effect"
+    ],
+    "actual": [
+      "Do echo effect",
+      "Do echo effect",
+      "Do echo effect"
+    ]
+  },
+  "reverse": {
+    "expected": [
+      "Do reverse effect",
+      "Do reverse effect",
+      "Do reverse effect"
+    ],
+    "actual": [
+      "Do reverse effect",
+      "Do reverse effect",
+      "Do reverse effect"
+    ]
+  },
+  "python": "3.9.6",
+  "pytest": "pytest 8.4.2"
+}

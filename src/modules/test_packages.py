@@ -42,6 +42,9 @@ from sound_package.effects import echo
 
 # Yet another variation is to import the desired function or variable directly:
 from sound_package.effects.echo import echo_function
+import sound_package.effects.reverse
+from sound_package.effects import reverse
+from sound_package.effects.reverse import reverse_function
 
 # Note that when using from package import item, the item can be either a submodule (or subpackage)
 # of the package, or some other name defined in the package, like a function, class or variable.
@@ -54,8 +57,49 @@ from sound_package.effects.echo import echo_function
 # variable defined in the previous item.
 
 
+def check_same(fn_list, want_text):
+    """Ensure all import styles point to one function and return want_text."""
+    out = []
+    first_fn = fn_list[0]
+    for fn in fn_list:
+        assert fn is first_fn
+        val = fn()
+        assert val == want_text
+        out.append(val)
+    return out
+
+
 def test_packages():
     """Packages."""
-    assert sound_package.effects.echo.echo_function() == 'Do echo effect'
-    assert echo.echo_function() == 'Do echo effect'
-    assert echo_function() == 'Do echo effect'
+    # Check all three import forms in one helper instead of repeating assertions.
+    check_same(
+        (
+            sound_package.effects.echo.echo_function,
+            echo.echo_function,
+            echo_function,
+        ),
+        'Do echo effect',
+    )
+
+
+def test_more_effects():
+    """Verify both echo and neighboring reverse imports behave identically across forms."""
+    res_echo = check_same(
+        (
+            sound_package.effects.echo.echo_function,
+            echo.echo_function,
+            echo_function,
+        ),
+        'Do echo effect',
+    )
+    assert res_echo == ['Do echo effect', 'Do echo effect', 'Do echo effect']
+
+    res_rev = check_same(
+        (
+            sound_package.effects.reverse.reverse_function,
+            reverse.reverse_function,
+            reverse_function,
+        ),
+        'Do reverse effect',
+    )
+    assert res_rev == ['Do reverse effect', 'Do reverse effect', 'Do reverse effect']
