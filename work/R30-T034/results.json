@@ -1,0 +1,15 @@
+{
+  "command": "/Users/dhruvverma/.gemini/antigravity/scratch/learn-python/venv/bin/python -m pytest -v src/standard_libraries/test_datetime.py",
+  "passed": 2,
+  "anchor_days": {
+    "expected": 19752,
+    "actual": 19752
+  },
+  "neighbor_days": {
+    "expected": 19753,
+    "actual": 19753
+  },
+  "broken_copy_failed": true,
+  "python": "3.9.6",
+  "pytest": "pytest 8.4.2"
+}
