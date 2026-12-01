@@ -1,0 +1,21 @@
+{
+  "command": "/Users/dhruvverma/.gemini/antigravity/scratch/learn-python/venv/bin/python -m pytest -v --doctest-modules src/classes/test_multiple_inheritance.py",
+  "passed": 3,
+  "doctest_attempted": 14,
+  "mro": [
+    "CalendarClock",
+    "Clock",
+    "Calendar",
+    "object"
+  ],
+  "default": {
+    "date": "12/08/2018",
+    "time": "11:23 PM"
+  },
+  "override": {
+    "date": "12/09/2018",
+    "time": "11:24 PM"
+  },
+  "python": "3.9.6",
+  "pytest": "pytest 8.4.2"
+}
