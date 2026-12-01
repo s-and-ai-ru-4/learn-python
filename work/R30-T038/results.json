@@ -1,0 +1,8 @@
+{
+  "command": "/Users/dhruvverma/.gemini/antigravity/scratch/learn-python/venv/bin/python -m pytest -v src/standard_libraries/test_json.py",
+  "passed": 2,
+  "empty_json_error": "Expecting value: line 1 column 1 (char 0)",
+  "neighbor_encoded": "{\"first_name\": \"Jane\", \"last_name\": \"Doe\", \"age\": 30}",
+  "python": "3.9.6",
+  "pytest": "pytest 8.4.2"
+}
