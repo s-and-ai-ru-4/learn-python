@@ -1,0 +1,55 @@
+{
+  "command": "/Users/dhruvverma/.gemini/antigravity/scratch/learn-python/venv/bin/python -m pytest -v src/classes/test_class_and_instance_variables.py",
+  "passed": 2,
+  "dependencies": "none (pure Python)",
+  "anchor": [
+    [
+      "canine",
+      "Fido"
+    ],
+    [
+      "canine",
+      "Buddy"
+    ],
+    [
+      "roll over"
+    ],
+    [
+      "play dead"
+    ]
+  ],
+  "neighbor": [
+    [
+      "canine",
+      "Rex"
+    ],
+    [
+      "canine",
+      "Max"
+    ],
+    [
+      "fetch"
+    ],
+    [
+      "shake"
+    ]
+  ],
+  "post_neighbor_anchor": [
+    [
+      "canine",
+      "Fido"
+    ],
+    [
+      "canine",
+      "Buddy"
+    ],
+    [
+      "roll over"
+    ],
+    [
+      "play dead"
+    ]
+  ],
+  "python": "3.9.6",
+  "pytest": "pytest 8.4.2"
+}

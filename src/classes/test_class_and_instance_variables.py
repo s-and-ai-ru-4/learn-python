@@ -84,3 +84,57 @@ def test_class_and_instance_variables():
 
     assert fido.tricks == ['roll over']
     assert buddy.tricks == ['play dead']
+
+
+def run_dogs(name1='Fido', name2='Buddy', trick1='roll over', trick2='play dead', start_list=None):
+    """Create fresh Dog/DogWithTricks instances with no external dependencies."""
+    # pylint: disable=too-few-public-methods
+    class Dog:
+        """Simple dog with shared species."""
+        kind = 'canine'
+
+        def __init__(self, name):
+            self.name = name
+
+    # pylint: disable=too-few-public-methods
+    class DogWithTricks:
+        """Dog with its own copied tricks list."""
+
+        def __init__(self, name, tricks=None):
+            self.name = name
+            if tricks is None:
+                self.tricks = []
+            else:
+                self.tricks = list(tricks)
+
+        def add_trick(self, trick):
+            """Append a trick to this dog only."""
+            self.tricks.append(trick)
+
+    dog1 = Dog(name1)
+    dog2 = Dog(name2)
+    t_dog1 = DogWithTricks(name1, tricks=start_list)
+    t_dog2 = DogWithTricks(name2, tricks=start_list)
+    t_dog1.add_trick(trick1)
+    t_dog2.add_trick(trick2)
+    return (
+        (dog1.kind, dog1.name),
+        (dog2.kind, dog2.name),
+        list(t_dog1.tricks),
+        list(t_dog2.tricks),
+    )
+
+
+def test_dogs_repeat():
+    """Repeated calls and intermediate inputs should never leak state."""
+    want = (('canine', 'Fido'), ('canine', 'Buddy'), ['roll over'], ['play dead'])
+    assert run_dogs() == want
+    assert run_dogs() == want
+
+    my_list = ['sit']
+    other = run_dogs('Rex', 'Max', 'fetch', 'shake', start_list=my_list)
+    assert other == (('canine', 'Rex'), ('canine', 'Max'), ['sit', 'fetch'], ['sit', 'shake'])
+    assert my_list == ['sit']
+
+    assert run_dogs() == want
+    assert test_class_and_instance_variables() is None
